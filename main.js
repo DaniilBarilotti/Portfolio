@@ -162,6 +162,23 @@
     }
   },
   {
+    "name": "Cozy Dacha",
+    "featured": true,
+    "details": "projects/cozy-dacha.html",
+    "tag": "JavaScript · Canvas · Capacitor",
+    "url": null,
+    "live": "https://cozy-dacha.vercel.app",
+    "kind": "dacha",
+    "labels": {
+      "en": "Personal project · playable in the browser",
+      "de": "Eigenes Projekt · im Browser spielbar"
+    },
+    "desc": {
+      "en": "A cozy idle game for Android, the web and Telegram: 50 levels in 10 languages. Python scripts draw all the pixel art and the music is synthesized with Web Audio; 60 browser tests and an economy simulator keep it in shape. Source code stays private.",
+      "de": "Gemütliches Idle-Spiel für Android, Browser und Telegram: 50 Level in 10 Sprachen. Python-Skripte zeichnen die gesamte Pixel-Art, die Musik entsteht mit Web Audio; 60 Browsertests und eine Ökonomie-Simulation sichern es ab. Quellcode privat."
+    }
+  },
+  {
     "name": "My Atlas",
     "featured": true,
     "details": "projects/my-atlas.html",
@@ -306,7 +323,7 @@
         '<div class="project-type"></div><div class="proj-top"><h3></h3></div><span class="tag"></span><p></p>' + linksHtml;
 
       card.querySelector(".cover-name").textContent = p.name;
-      card.querySelector(".cover-symbol").textContent = ({scanner:"01 / SCAN",atlas:"02 / ATLAS",catalog:"03 / SHOP",cinema:"04 / CINEMA",security:"05 / GUARD",forno:"06 / FORNO",game:"07 / 2048",landing:"08 / BOSE",tasks:"09 / TASKS"})[p.kind];
+      card.querySelector(".cover-symbol").textContent = ({scanner:"01 / SCAN",dacha:"02 / DACHA",atlas:"03 / ATLAS",catalog:"04 / SHOP",cinema:"05 / CINEMA",security:"06 / GUARD",forno:"07 / FORNO",game:"08 / 2048",landing:"09 / BOSE",tasks:"10 / TASKS"})[p.kind];
       card.querySelector(".project-type").textContent = p.labels[lang];
       card.querySelector("h3").textContent = p.name;
       card.querySelector(".tag").textContent = p.tag;

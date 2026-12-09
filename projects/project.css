@@ -250,3 +250,14 @@ ul.list li::marker {
     margin-bottom: 12px;
   }
 }
+
+/* Phone screenshots of a mobile game: three in a row, two on small screens. */
+.gallery.phones {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  .gallery.phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
