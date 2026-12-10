@@ -174,8 +174,8 @@
       "de": "Eigenes Projekt · im Browser spielbar"
     },
     "desc": {
-      "en": "A cozy idle game for Android, the web and Telegram: 50 levels in 10 languages. Python scripts draw all the pixel art and the music is synthesized with Web Audio; 60 browser tests and an economy simulator keep it in shape. Source code stays private.",
-      "de": "Gemütliches Idle-Spiel für Android, Browser und Telegram: 50 Level in 10 Sprachen. Python-Skripte zeichnen die gesamte Pixel-Art, die Musik entsteht mit Web Audio; 60 Browsertests und eine Ökonomie-Simulation sichern es ab. Quellcode privat."
+      "en": "A cozy idle game for Android, the web and Telegram: 50 levels in 10 languages. Python scripts draw all the pixel art and the music is synthesized with Web Audio; a Telegram bot on Vercel handles reminders and server-checked Stars payments; 65 automated tests and an economy simulator keep it in shape. Source code stays private.",
+      "de": "Gemütliches Idle-Spiel für Android, Browser und Telegram: 50 Level in 10 Sprachen. Python-Skripte zeichnen die gesamte Pixel-Art, die Musik entsteht mit Web Audio; ein Telegram-Bot auf Vercel übernimmt Erinnerungen und serverseitig geprüfte Stars-Zahlungen; 65 automatisierte Tests und eine Ökonomie-Simulation sichern es ab. Quellcode privat."
     }
   },
   {
