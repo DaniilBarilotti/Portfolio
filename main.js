@@ -191,8 +191,23 @@
       "de": "Eigenes Projekt · öffentliche Demo"
     },
     "desc": {
-      "en": "An interactive 3D globe for marking visited countries and regions, with travel stats, Wikipedia facts and geography mini-games. Accounts sync through Supabase with row-level security. Public demo; source code stays private.",
-      "de": "Interaktiver 3D-Globus zum Markieren besuchter Länder und Regionen, mit Reisestatistik, Wikipedia-Fakten und Geografie-Minispielen. Konten synchronisieren über Supabase mit Row Level Security. Öffentliche Demo; Quellcode privat."
+      "en": "An interactive 3D globe for marking visited countries and regions, with travel stats, Wikipedia facts and geography mini-games. Accounts sync through Supabase with row-level security; in Telegram it runs as a Mini App. Public demo; source code stays private.",
+      "de": "Interaktiver 3D-Globus zum Markieren besuchter Länder und Regionen, mit Reisestatistik, Wikipedia-Fakten und Geografie-Minispielen. Konten synchronisieren über Supabase mit Row Level Security; in Telegram läuft er als Mini App. Öffentliche Demo; Quellcode privat."
+    }
+  },
+  {
+    "name": "Mood Calendar",
+    "tag": "JavaScript · Supabase · Telegram",
+    "kind": "mood",
+    "url": "https://github.com/DaniilBarilotti/moodcal",
+    "live": "https://moodcal.vercel.app",
+    "labels": {
+      "en": "Personal project · source on GitHub",
+      "de": "Eigenes Projekt · Quellcode auf GitHub"
+    },
+    "desc": {
+      "en": "A private mood diary: log each day with your own marks, sleep and energy, then see what lifts your mood: tag effects, weekday trends and a year in pixels. Data stays per user, in Supabase with row-level security or in Telegram cloud storage when opened as a Mini App. Russian and English.",
+      "de": "Privates Stimmungstagebuch: jeden Tag mit eigenen Markierungen, Schlaf und Energie festhalten und sehen, was die Stimmung hebt: Wirkung der Markierungen, Wochentage und ein Jahr in Pixeln. Die Daten bleiben pro Nutzer getrennt, in Supabase mit Row Level Security oder als Telegram Mini App im Telegram-Cloudspeicher. Russisch und Englisch."
     }
   },
   {
@@ -323,7 +338,7 @@
         '<div class="project-type"></div><div class="proj-top"><h3></h3></div><span class="tag"></span><p></p>' + linksHtml;
 
       card.querySelector(".cover-name").textContent = p.name;
-      card.querySelector(".cover-symbol").textContent = ({scanner:"01 / SCAN",dacha:"02 / DACHA",atlas:"03 / ATLAS",catalog:"04 / SHOP",cinema:"05 / CINEMA",security:"06 / GUARD",forno:"07 / FORNO",game:"08 / 2048",landing:"09 / BOSE",tasks:"10 / TASKS"})[p.kind];
+      card.querySelector(".cover-symbol").textContent = ({scanner:"01 / SCAN",dacha:"02 / DACHA",atlas:"03 / ATLAS",mood:"04 / MOOD",catalog:"05 / SHOP",cinema:"06 / CINEMA",security:"07 / GUARD",forno:"08 / FORNO",game:"09 / 2048",landing:"10 / BOSE",tasks:"11 / TASKS"})[p.kind];
       card.querySelector(".project-type").textContent = p.labels[lang];
       card.querySelector("h3").textContent = p.name;
       card.querySelector(".tag").textContent = p.tag;

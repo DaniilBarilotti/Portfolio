@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700;800&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="project.css?v=20261117" />
+    <link rel="stylesheet" href="project.css?v=20261213" />
   </head>
   <body>
     <main class="page">
@@ -58,6 +58,9 @@
           <span class="en">Project page on GitHub ↗</span
           ><span class="de">Projektseite auf GitHub ↗</span>
         </a>
+        <a class="btn" href="https://t.me/MakeAtlasbot" target="_blank" rel="noopener">
+          <span class="en">Open in Telegram ↗</span><span class="de">In Telegram öffnen ↗</span>
+        </a>
       </div>
 
       <ul class="tags">
@@ -66,6 +69,7 @@
         <li>WebGL</li>
         <li>Supabase</li>
         <li>Postgres</li>
+        <li>Telegram Mini App</li>
         <li>Vercel</li>
       </ul>
 
@@ -77,8 +81,8 @@
           alt="The globe with visited countries marked in green"
         />
         <figcaption>
-          <span class="en">The globe with visited countries · November 2026</span
-          ><span class="de">Der Globus mit besuchten Ländern · November 2026</span>
+          <span class="en">The globe with visited countries · December 2026</span
+          ><span class="de">Der Globus mit besuchten Ländern · Dezember 2026</span>
         </figcaption>
       </figure>
       <div class="gallery">
@@ -151,9 +155,10 @@
           continent) and three geography mini-games.
         </li>
         <li>
-          Sign in with Google or email to sync the map across devices; share links and backup files
-          work without an account.
+          Sign in with Google or email to sync the map across devices, or open it in Telegram as a
+          Mini App, where the map is kept in the user's Telegram cloud storage.
         </li>
+        <li>“Clear my map” and account deletion both ask for confirmation first.</li>
       </ul>
       <ul class="list de">
         <li>
@@ -170,9 +175,11 @@
           und drei Geografie-Minispiele.
         </li>
         <li>
-          Anmeldung mit Google oder E-Mail synchronisiert die Karte zwischen Geräten; Teilen per
-          Link und Sicherungsdatei funktioniert auch ohne Konto.
+          Anmeldung mit Google oder E-Mail synchronisiert die Karte zwischen Geräten; alternativ
+          läuft die Seite als Telegram Mini App, und die Karte liegt im Telegram-Cloudspeicher des
+          Nutzers.
         </li>
+        <li>„Karte leeren“ und das Löschen des Kontos fragen vorher nach einer Bestätigung.</li>
       </ul>
 
       <h2><span class="en">How it works</span><span class="de">Architektur</span></h2>
@@ -181,7 +188,9 @@
         three.js, and Vercel only serves files. Borders come from Natural Earth, simplified with
         mapshaper; regions load only for the country you open. Supabase handles sign-in and
         storage: each map is one JSON row in Postgres, and Row Level Security lets users read and
-        write only their own row, so the public key in the page is safe.
+        write only their own row, so the public key in the page is safe. Inside Telegram the same
+        page runs as a Mini App and keeps the map in Telegram's CloudStorage; a small Vercel
+        function answers the bot's /start and /help and checks the webhook's secret token.
       </p>
       <p class="de">
         Eine statische Website mit Vanilla JavaScript: Der Browser rendert den Globus mit globe.gl
@@ -189,7 +198,9 @@
         vereinfacht mit mapshaper; Regionen werden erst beim Öffnen eines Landes geladen. Supabase
         übernimmt Anmeldung und Speicherung: Jede Karte ist eine JSON-Zeile in Postgres, und Row
         Level Security erlaubt nur den Zugriff auf die eigene Zeile, sodass der öffentliche
-        Schlüssel in der Seite sicher ist.
+        Schlüssel in der Seite sicher ist. In Telegram läuft dieselbe Seite als Mini App und
+        speichert die Karte im CloudStorage von Telegram; eine kleine Vercel-Funktion beantwortet
+        /start und /help des Bots und prüft das geheime Token des Webhooks.
       </p>
 
       <h2><span class="en">Highlights</span><span class="de">Entscheidungen</span></h2>
@@ -248,6 +259,11 @@
         <dd>Wikipedia REST API, Wikidata SPARQL</dd>
         <dt><span class="en">Accounts</span><span class="de">Konten</span></dt>
         <dd>Supabase Auth, Postgres with Row Level Security</dd>
+        <dt>Telegram</dt>
+        <dd>
+          <span class="en">Mini App with CloudStorage, bot webhook as a Vercel function</span
+          ><span class="de">Mini App mit CloudStorage, Bot-Webhook als Vercel-Funktion</span>
+        </dd>
         <dt>Hosting</dt>
         <dd>Vercel</dd>
       </dl>
@@ -270,6 +286,6 @@
         Der Quellcode ist privat. Gern zeige ich ihn in einem Gespräch oder Call.
       </p>
     </main>
-    <script src="project.js?v=20261117"></script>
+    <script src="project.js?v=20261213"></script>
   </body>
 </html>
