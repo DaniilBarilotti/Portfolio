@@ -4,251 +4,203 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title data-i18n="meta.title">Daniil Barilotti — Portfolio</title>
-<meta name="description" content="Cybersecurity student & software / IT developer · portfolio" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261213-mood" />
+<meta name="description" content="Daniil Barilotti, cybersecurity student and software developer in Hannover. Ten projects in React, TypeScript, JavaScript and Python." />
+<meta property="og:title" content="Daniil Barilotti — Portfolio" />
+<meta property="og:description" content="Cybersecurity student and software developer in Hannover. Ten projects with demos and source." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://daniilbarilotti.github.io/Portfolio/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Cpath d='M10 7h6a9 9 0 0 1 0 18h-6zm4 4v10h2a5 5 0 0 0 0-10z' fill='%23fff'/%3E%3C/svg%3E" />
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+<script src="theme.js?v=20261225"></script>
+<link rel="stylesheet" href="tokens.css?v=20261225" />
+<link rel="stylesheet" href="styles.css?v=20261225" />
 </head>
 <body>
-  <a class="skip-link" href="#projects">Skip to projects / Zu den Projekten</a>
-  <div class="bg-aura"></div>
-  <canvas id="matrix"></canvas>
+  <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
 
-  <nav id="nav">
-    <div class="logo" id="logo">D<span>.</span></div>
-    <div class="nav-right">
-      <div class="nav-links">
-        <a href="#about"      data-i18n="nav.about">About</a>
-        <a href="#skills"     data-i18n="nav.skills">Skills</a>
-        <a href="#projects"   data-i18n="nav.projects">Projects</a>
-        <a href="#coursework" data-i18n="nav.coursework">Coursework</a>
-        <a href="#languages"  data-i18n="nav.languages">Languages</a>
-        <a href="#contacts"   data-i18n="nav.contacts">Contact</a>
-      </div>
-      <button class="palette-btn" id="paletteBtn" aria-label="Change colors" title="Change colors">
-        <span class="swatch"></span>
-      </button>
-      <div class="lang-toggle" id="langToggle">
-        <button data-lang="en" class="active">EN</button>
-        <button data-lang="de">DE</button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-orb"></div>
-    <div class="avatar anim a1">
-      <img src="https://avatars.githubusercontent.com/u/121811622?v=4" alt="Daniil Barilotti" />
-    </div>
-    <h1 class="anim a2">Daniil Barilotti <span class="grad">.</span></h1>
-    <p class="tagline anim a3" data-i18n="hero.tagline">
-      IT & software development, with a foundation in cybersecurity.
-    </p>
-    <div class="hero-actions"><a class="btn" href="#projects">Explore projects / Projekte</a><a class="btn ghost" href="career/cv-de.html">Lebenslauf</a><a class="btn ghost" href="career/Daniil-Barilotti-Portfolio.html">Portfolio HTML</a><a class="btn ghost" href="career/Daniil-Barilotti-Portfolio-DE.pdf">Portfolio PDF</a></div>
-    <div class="scroll-hint"><span>SCROLL</span><span class="line"></span></div>
-  </section>
-
-  <!-- ABOUT + EDUCATION -->
-  <section id="about">
-    <div class="wrap two">
-      <div>
-        <div class="eyebrow reveal" data-i18n="about.eyebrow">01 — About</div>
-        <h2 class="sec-title reveal d1" data-i18n="about.title">Who I am & where I study.</h2>
-        <p class="lead-p reveal d1" data-i18n="about.text">
-          I like understanding how things work from the inside — from cryptography and networks to interface motion.
-          In my free time I build games, tools and edit video content.
-        </p>
-      </div>
-      <div>
-        <!-- University -->
-        <div class="edu-card reveal d1">
-          <h3>V. N. Karazin National University</h3>
-          <div class="role" data-i18n="edu.role">Cybersecurity · 4th year</div>
-          <div class="meta" data-i18n="edu.meta">
-            Cryptography, networking, information security. Based in Germany.
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="#top">Daniil Barilotti</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#contacts" data-i18n="nav.contacts">Contact</a>
+        <span class="nav-line" aria-hidden="true"></span>
+      </nav>
+      <div class="controls">
+        <div class="theme">
+          <button class="pill" id="themeBtn" aria-expanded="false" aria-controls="themePanel" data-i18n-label="theme.label" aria-label="Colours">
+            <span class="swatch"></span>
+          </button>
+          <div class="theme-panel" id="themePanel" hidden>
+            <div class="modes" role="group" data-i18n-label="theme.mode" aria-label="Mode">
+              <button type="button" data-set-mode="dark" data-i18n="theme.dark">Dark</button>
+              <button type="button" data-set-mode="light" data-i18n="theme.light">Light</button>
+            </div>
+            <div class="accents" role="group" data-i18n-label="theme.accent" aria-label="Accent colour">
+              <button type="button" data-set-accent="blue" aria-label="Blue"></button>
+              <button type="button" data-set-accent="mint" aria-label="Mint"></button>
+              <button type="button" data-set-accent="amber" aria-label="Amber"></button>
+              <button type="button" data-set-accent="coral" aria-label="Coral"></button>
+              <button type="button" data-set-accent="violet" aria-label="Violet"></button>
+            </div>
           </div>
         </div>
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="Language / Sprache">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Menu</button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- SKILLS -->
-  <section class="skills" id="skills">
-    <div class="wrap">
-      <div class="eyebrow reveal" data-i18n="skills.eyebrow">02 — Skills</div>
-      <h2 class="sec-title reveal d1" data-i18n="skills.title">What I work with.</h2>
-      <div class="tabs reveal d1" id="tabs">
-        <button class="tab active" data-cat="all"   data-i18n="skills.all">All</button>
-        <button class="tab"        data-cat="front"  data-i18n="skills.front">Frontend</button>
-        <button class="tab"        data-cat="sec"    data-i18n="skills.sec">Security</button>
-        <button class="tab"        data-cat="tools"  data-i18n="skills.tools">Tools</button>
+  <main>
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>Daniil Barilotti</h1>
+        <p class="tagline" data-i18n="hero.tagline">IT &amp; software development, with a foundation in cybersecurity.</p>
+        <p class="hero-note" data-i18n="contacts.lead">Based in Hannover, Germany. Open to junior software and IT roles, internships and IT-support opportunities.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects" data-i18n="hero.projects">Explore projects</a>
+          <a class="btn" href="career/cv-de.html" data-i18n="hero.cv">CV (German)</a>
+          <a class="btn" href="#contacts" data-i18n="nav.contacts">Contact</a>
+        </div>
       </div>
-      <div class="chips reveal d1" id="chips">
-        <span class="chip" data-cat="front">JavaScript</span>
-        <span class="chip" data-cat="front">TypeScript</span>
-        <span class="chip" data-cat="front">React</span>
-        <span class="chip" data-cat="front">Redux</span>
-        <span class="chip" data-cat="front">HTML5</span>
-        <span class="chip" data-cat="front">CSS / SCSS</span>
-        <span class="chip" data-cat="front">Responsive design</span>
-        <span class="chip" data-cat="front">REST API</span>
-        <span class="chip" data-cat="front">UI &amp; animation</span>
-        <span class="chip" data-cat="front">axios</span>
-        <span class="chip" data-cat="front">react-markdown</span>
-        <span class="chip" data-cat="sec">Python</span>
-        <span class="chip" data-cat="sec">Cryptography (RSA / ECC)</span>
-        <span class="chip" data-cat="sec">Networking (OSI / TCP-IP)</span>
-        <span class="chip" data-cat="sec">NAT &amp; routing</span>
-        <span class="chip" data-cat="sec">Linux</span>
-        <span class="chip" data-cat="sec">Wireshark</span>
-        <span class="chip" data-cat="sec">Hashing &amp; PKI</span>
-        <span class="chip" data-cat="sec">Prompt injection / LLM security</span>
-        <span class="chip" data-cat="tools">Git</span>
-        <span class="chip" data-cat="tools">Docker</span>
-        <span class="chip" data-cat="tools">Vite</span>
-        <span class="chip" data-cat="tools">Webpack</span>
-        <span class="chip" data-cat="tools">npm / yarn</span>
-        <span class="chip" data-cat="tools">Bash</span>
-        <span class="chip" data-cat="tools">Figma</span>
-        <span class="chip" data-cat="tools">VS Code</span>
+      <div class="deck" id="deck">
+        <a href="#p-scanner" style="--i:-1;--c:#5b7dff"><img src="projects/img/scanner.jpg" width="1200" height="750" alt="Security Headers Scanner" /><span>Security Headers Scanner</span></a>
+        <a href="#p-dacha" style="--i:1;--c:#f0a53a"><img data-de-src="projects/img/dacha-banner-de.jpg" data-en-src="projects/img/dacha-banner-en.jpg" src="projects/img/dacha-banner-en.jpg" width="1280" height="640" alt="Cozy Dacha" /><span>Cozy Dacha</span></a>
+        <a href="#p-atlas" style="--i:0;--c:#35c39a"><img src="projects/img/atlas-globe.jpg" width="1400" height="875" alt="My Atlas" /><span>My Atlas</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="wrap">
-      <div class="eyebrow reveal" data-i18n="projects.eyebrow">03 — Projects</div>
-      <h2 class="sec-title reveal d1" data-i18n="projects.title">Selected work.</h2>
-      <div class="carousel reveal d1">
-        <div class="car-track project-grid" id="projTrack"></div>
+    <section class="wrap" id="projects">
+      <div class="sec-head">
+        <h2 data-i18n="projects.title">Selected work.</h2>
+        <p data-i18n="proj.intro">Source code, scope and demos in one place.</p>
       </div>
-      <div class="car-hint" data-i18n="proj.swipe">← swipe →</div>
-      <div class="center reveal d1" style="margin-top:32px">
-        <a class="btn ghost" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener" data-i18n="projects.all">
-          View all on GitHub
-        </a>
+      <div class="catalog">
+        <div class="filters" id="filters" role="group" data-i18n-label="proj.filter" aria-label="Filter projects"></div>
+        <div>
+          <div class="grid" id="grid"></div>
+          <a class="btn all-link" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener" data-i18n="projects.all">View all on GitHub</a>
+        </div>
       </div>
-    </div>
-  </section>
+      <p class="sr-only" id="filterStatus" role="status"></p>
+    </section>
 
-  <!-- COURSEWORK -->
-  <section class="alt" id="coursework">
-    <div class="wrap">
-      <div class="eyebrow reveal" data-i18n="course.eyebrow">04 — Education & Coursework</div>
-      <h2 class="sec-title reveal d1" data-i18n="course.title">Academic & professional training.</h2>
-      <p class="lead-p reveal d1" data-i18n="course.intro">University coursework and completed courses.</p>
-      <div class="course-grid reveal d1">
-        <div class="course-card">
-          <h3 data-i18n="course.c1.t">Cryptography</h3>
-          <p data-i18n="course.c1.d">
-            Complexity analysis of DSA, RSA and elliptic-curve algorithms; discrete logarithm on elliptic curves.
-          </p>
+    <section class="wrap about" id="about">
+      <h2 data-i18n="about.title">Who I am &amp; where I study.</h2>
+      <div>
+        <p class="big" data-i18n="about.text"></p>
+        <h3 data-i18n="lang.title">Languages I speak.</h3>
+        <dl class="langs">
+          <div><dt data-i18n="lang.uk">Ukrainian</dt><dd data-i18n="lang.native">Native</dd></div>
+          <div><dt data-i18n="lang.ru">Russian</dt><dd data-i18n="lang.native">Native</dd></div>
+          <div><dt data-i18n="lang.en">English</dt><dd>B2</dd></div>
+          <div><dt data-i18n="lang.de">German</dt><dd data-i18n="lang.de.lvl">B2 (course in progress)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <div class="sec-head"><h2 data-i18n="skills.title">What I work with.</h2></div>
+      <div class="skill-cols">
+        <div>
+          <h3 data-i18n="skills.front">Frontend</h3>
+          <ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Redux</li><li>HTML5</li><li>CSS / SCSS</li><li data-i18n="skill.responsive">Responsive design</li><li>REST API</li><li data-i18n="skill.motion">UI &amp; animation</li><li>axios</li><li>react-markdown</li></ul>
         </div>
-        <div class="course-card">
-          <h3 data-i18n="course.c2.t">Computer networks</h3>
-          <p data-i18n="course.c2.d">OSI model, IP subnetting, TCP/UDP, NAT and routing.</p>
+        <div>
+          <h3 data-i18n="skills.sec">Security</h3>
+          <ul><li>Python</li><li data-i18n="skill.crypto">Cryptography (RSA / ECC)</li><li data-i18n="skill.net">Networking (OSI / TCP-IP)</li><li data-i18n="skill.nat">NAT &amp; routing</li><li>Linux</li><li>Wireshark</li><li data-i18n="skill.pki">Hashing &amp; PKI</li><li data-i18n="skill.llm">Prompt injection / LLM security</li></ul>
         </div>
-        <div class="course-card">
-          <h3 data-i18n="course.c3.t">Information transmission theory</h3>
-          <p data-i18n="course.c3.d">Signal distance metrics, multichannel systems and error analysis.</p>
-        </div>
-        <div class="course-card course-card--accent">
-          <h3 data-i18n="course.c4.t">Mate Academy — Frontend</h3>
-          <p data-i18n="course.c4.d">
-            Completed the Front-end developer profession: 334+ hands-on tasks covering
-            HTML, CSS, JavaScript, TypeScript, React and Redux. Issued Jan 10, 2026.
-          </p>
+        <div>
+          <h3 data-i18n="skills.tools">Tools</h3>
+          <ul><li>Git</li><li>Docker</li><li>Vite</li><li>Webpack</li><li>npm / yarn</li><li>Bash</li><li>Figma</li><li>VS Code</li></ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- LANGUAGES -->
-  <section id="languages">
-    <div class="wrap center">
-      <div class="eyebrow reveal" data-i18n="lang.eyebrow">05 — Languages</div>
-      <h2 class="sec-title reveal d1" data-i18n="lang.title">Languages I speak.</h2>
-      <div class="lang-grid reveal d1">
-        <div class="lang-card">
-          <span class="lang-name" data-i18n="lang.uk">Ukrainian</span>
-          <span class="lang-lvl"  data-i18n="lang.native">Native</span>
-        </div>
-        <div class="lang-card">
-          <span class="lang-name" data-i18n="lang.ru">Russian</span>
-          <span class="lang-lvl"  data-i18n="lang.native">Native</span>
-        </div>
-        <div class="lang-card">
-          <span class="lang-name" data-i18n="lang.en">English</span>
-          <span class="lang-lvl">B2</span>
-        </div>
-        <div class="lang-card">
-          <span class="lang-name" data-i18n="lang.de">German</span>
-          <span class="lang-lvl" data-i18n="lang.de.lvl">B2 (course in progress)</span>
-        </div>
+    <section class="wrap" id="education">
+      <div class="sec-head">
+        <h2 data-i18n="course.title">Academic &amp; professional training.</h2>
       </div>
-    </div>
-  </section>
+      <ol class="timeline">
+        <li>
+          <p class="when" data-i18n="edu.when">2023–2027</p>
+          <div>
+            <h3 data-i18n="edu.name">V. N. Karazin National University</h3>
+            <p data-i18n="edu.role">Cybersecurity, 4th year</p>
+            <dl class="courses">
+              <div><dt data-i18n="course.c1.t">Cryptography</dt><dd data-i18n="course.c1.d"></dd></div>
+              <div><dt data-i18n="course.c2.t">Computer networks</dt><dd data-i18n="course.c2.d"></dd></div>
+              <div><dt data-i18n="course.c3.t">Information transmission theory</dt><dd data-i18n="course.c3.d"></dd></div>
+            </dl>
+          </div>
+        </li>
+        <li>
+          <p class="when" data-i18n="intern.when">29 June–19 July 2026</p>
+          <div>
+            <h3 data-i18n="intern.t">University internship at DevBrother</h3>
+            <p><span data-i18n="intern.d"></span> <a href="#p-promptguard" data-i18n="intern.link">See PromptGuard UI</a></p>
+          </div>
+        </li>
+        <li>
+          <p class="when" data-i18n="mate.when">January 2026</p>
+          <div>
+            <h3 data-i18n="course.c4.t">Mate Academy, Frontend</h3>
+            <p data-i18n="course.c4.d"></p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-  <!-- MOTIVATION -->
-  <section class="motiv alt" id="motiv">
-    <div class="wrap center">
-      <div class="eyebrow" data-i18n="motiv.eyebrow">06 — Motivation</div>
+    <section class="wrap" id="motiv">
       <p class="quote" id="quote"></p>
-    </div>
-  </section>
+    </section>
 
-  <!-- MINI-GAME -->
-  <section id="game">
-    <div class="wrap">
-      <div class="head center reveal">
-        <div class="eyebrow" data-i18n="game.eyebrow">07 — Mini-game</div>
-        <h2 class="sec-title" data-i18n="game.title">Access code</h2>
-        <p class="sub" data-i18n="game.sub">
-          Repeat the sequence of flashes. Each level the code grows. Can you reach 10?
-        </p>
+    <section class="wrap game" id="game">
+      <div>
+        <h2 data-i18n="game.title">Access code</h2>
+        <p data-i18n="game.sub"></p>
+        <p class="status" id="status" role="status"></p>
+        <button class="btn primary" id="start" type="button" data-i18n="game.start">Start</button>
       </div>
-      <div class="pad reveal d1">
-        <div class="tile" data-k="0"></div>
-        <div class="tile" data-k="1"></div>
-        <div class="tile" data-k="2"></div>
-        <div class="tile" data-k="3"></div>
+      <div class="pad">
+        <button type="button" class="tile" aria-label="1">1</button>
+        <button type="button" class="tile" aria-label="2">2</button>
+        <button type="button" class="tile" aria-label="3">3</button>
+        <button type="button" class="tile" aria-label="4">4</button>
       </div>
-      <div class="game-ui reveal d1">
-        <div class="status" id="status" data-i18n="game.idle">Press "Start" to break into the system.</div>
-        <button class="btn" id="start" data-i18n="game.start">Start</button>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACTS -->
-  <section class="contacts" id="contacts">
-    <div class="wrap">
-      <div class="eyebrow reveal center" data-i18n="contacts.eyebrow">08 — Contact</div>
-      <h2 class="reveal d1" data-i18n="contacts.title">Let's connect</h2>
-      <p class="ld reveal d1" data-i18n="contacts.lead">Open to projects, internships and good conversations.</p>
-      <div class="links reveal d2">
-        <a class="link-card" href="mailto:daniilbarilotti@gmail.com">
-          <span class="dot"></span><span data-i18n="contacts.email">Email</span>
-        </a>
-        <a class="link-card" href="https://t.me/rilotti" target="_blank" rel="noopener">
-          <span class="dot"></span>Telegram
-        </a>
-        <a class="link-card" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener">
-          <span class="dot"></span>GitHub
-        </a>
+    <section class="wrap contacts" id="contacts">
+      <div>
+        <h2 data-i18n="contacts.title">Let’s connect</h2>
+        <p class="big" data-i18n="contacts.lead"></p>
       </div>
-    </div>
-  </section>
+      <div class="contact-list">
+        <div class="mail">
+          <a href="mailto:daniilbarilotti@gmail.com">daniilbarilotti@gmail.com</a>
+          <button class="btn" id="copyMail" type="button" data-i18n="contacts.copy">Copy email</button>
+        </div>
+        <a class="row" href="https://t.me/rilotti" target="_blank" rel="noopener"><b>Telegram</b><span>@rilotti</span></a>
+        <a class="row" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener"><b>GitHub</b><span>DaniilBarilotti</span></a>
+        <a class="row" href="career/Daniil-Barilotti-CV-DE.pdf"><b data-i18n="docs.cv">CV</b><span data-i18n="docs.pdf">PDF, German</span></a>
+        <a class="row" href="career/Daniil-Barilotti-Portfolio-DE.pdf"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.pdf">PDF, German</span></a>
+        <a class="row" href="career/Daniil-Barilotti-Portfolio.html"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.web">Web version, German</span></a>
+      </div>
+    </section>
+  </main>
 
-  <footer>
-    <div>© <span id="year"></span> Daniil Barilotti</div>
-    <div style="margin-top:8px;opacity:.6" data-i18n="footer.tag">Cybersecurity · Software & IT</div>
+  <footer class="wrap">
+    <span>© <span id="year"></span> Daniil Barilotti</span>
+    <span data-i18n="footer.tag">Cybersecurity, software &amp; IT</span>
   </footer>
 
-  <script src="main.js?v=20261213-mood"></script>
+  <script src="main.js?v=20261225"></script>
 </body>
 </html>
-

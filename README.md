@@ -29,7 +29,9 @@ Open `http://localhost:8000`. No build step required.
 
 ## Structure
 
-- `index.html`, `styles.css`, `main.js`: the website.
+- `index.html`, `styles.css`, `main.js`: the website. Texts (EN / DE) and the project list are at the top of `main.js`.
+- `tokens.css`, `theme.js`: colours, font and the saved dark / light mode and accent, shared with the project pages.
+- `fonts/`: Instrument Sans (SIL Open Font License), served locally so no visitor data goes to a font host.
 - `career/`: CV (HTML and PDF) and the project portfolio (HTML and PDF).
 - `projects/`: description pages for the featured projects (Cozy Dacha, My Atlas, CineDrop), whose source
   code is private. English and German, sharing the language setting with the main site.

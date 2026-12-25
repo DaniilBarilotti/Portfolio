@@ -1,43 +1,7 @@
-/* Project description pages (projects/*.html). Shares the colors and fonts of the main site. */
-
-:root {
-  --ink: #07080c;
-  --surface: #0e1018;
-  --surface-2: #161924;
-  --line: rgba(255, 255, 255, 0.08);
-  --text: #f4f5f7;
-  --muted: #9398a6;
-  --accent-1: #5b8cff;
-  --accent-2: #b06bff;
-  --grad: linear-gradient(120deg, var(--accent-1), var(--accent-2));
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  color-scheme: dark;
-}
-
-body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--text);
-  font: 300 16px/1.7 "Manrope", system-ui, sans-serif;
-}
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-1);
-  outline-offset: 3px;
-}
+/* Project description pages (projects/*.html). Colours and font come from ../tokens.css. */
 
 .page {
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 28px 24px 72px;
 }
@@ -52,7 +16,7 @@ a {
 
 .back {
   color: var(--muted);
-  font: 13px "Space Mono", monospace;
+  font-size: 15px;
   text-decoration: none;
 }
 
@@ -72,35 +36,31 @@ a {
   border: 0;
   background: none;
   color: var(--muted);
-  font: 700 12px "Space Mono", monospace;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .lang-switch button[aria-pressed="true"] {
-  background: var(--grad);
-  color: #fff;
+  background: var(--raised);
+  color: var(--text);
 }
 
 .badge {
   display: inline-block;
-  margin-bottom: 18px;
-  padding: 5px 12px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background:
-    linear-gradient(var(--ink), var(--ink)) padding-box,
-    var(--grad) border-box;
-  font: 11px "Space Mono", monospace;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 h1 {
   margin: 0 0 12px;
-  font-size: clamp(38px, 6vw, 60px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(44px, 7vw, 84px);
+  font-weight: 700;
+  font-stretch: 86%;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .lead {
@@ -117,24 +77,6 @@ h1 {
   margin-bottom: 40px;
 }
 
-.btn {
-  padding: 10px 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 13px "Space Mono", monospace;
-  text-decoration: none;
-}
-
-.btn.primary {
-  border-color: transparent;
-  background: var(--grad);
-  color: #fff;
-}
-
-.btn:hover {
-  border-color: var(--accent-1);
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -149,7 +91,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font: 12px "Space Mono", monospace;
+  font-size: 15px;
 }
 
 figure {
@@ -167,7 +109,7 @@ figure img {
 figcaption {
   margin-top: 8px;
   color: var(--muted);
-  font: 12px "Space Mono", monospace;
+  font-size: 15px;
 }
 
 .gallery {
@@ -187,7 +129,7 @@ h2 {
   margin: 48px 0 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -202,7 +144,7 @@ ul.list li {
 }
 
 ul.list li::marker {
-  color: var(--accent-1);
+  color: var(--accent);
 }
 
 .stack {
@@ -214,7 +156,7 @@ ul.list li::marker {
 
 .stack dt {
   color: var(--muted);
-  font: 13px "Space Mono", monospace;
+  font-size: 15px;
 }
 
 .stack dd {
@@ -260,4 +202,9 @@ ul.list li::marker {
   .gallery.phones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.page > p,
+ul.list {
+  max-width: 76ch;
 }
