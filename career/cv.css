@@ -1,0 +1,41 @@
+/* Both CV versions. Prints on one A4 page. */
+@font-face{font-family:"Instrument Sans";src:url("../fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-stretch:75% 100%}
+:root{--accent:#2f5bea;--text:#17181c;--muted:#555a66;--line:#d3d6de}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f2f5;color:var(--text);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+.actions{max-width:860px;margin:24px auto 16px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:600 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.sheet{max-width:860px;margin:0 auto 40px;padding:48px 54px;border-radius:18px;background:#fff}
+h1{margin:0;font-size:52px;font-stretch:86%;line-height:1;letter-spacing:-.035em}
+.role{margin:8px 0 14px;font-size:18px;color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}
+.intro{margin:20px 0 0;font-size:16px}
+h2{margin:26px 0 12px;padding-top:12px;border-top:2px solid var(--text);font-size:20px;line-height:1.2;letter-spacing:-.02em}
+h3{margin:0 0 2px;font-size:16px;line-height:1.35}
+h3 .meta{margin-left:8px;font-weight:400}
+.meta{color:var(--muted);font-size:13.5px}
+.entry{margin:0 0 14px}
+p{margin:2px 0 6px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.columns{display:grid;grid-template-columns:1.3fr 1fr;gap:36px}
+.skills{margin:0;padding-left:18px}
+.skills li{margin-bottom:4px}
+@media(max-width:650px){.sheet{padding:28px 22px;border-radius:0}.columns{grid-template-columns:1fr;gap:0}h1{font-size:42px}h3 .meta{display:block;margin:0}.contact span,.meta a{overflow-wrap:anywhere}}
+@page{size:A4;margin:9mm 13mm}
+@media print{
+body{background:#fff;font-size:11.8px;line-height:1.36}
+.actions{display:none}
+.sheet{max-width:none;margin:0;padding:0;border-radius:0}
+h1{font-size:36px}
+.role{margin:4px 0 6px;font-size:14px}
+.contact,.meta{font-size:10.5px}
+.intro{margin-top:8px;font-size:11.8px}
+h2{margin:10px 0 5px;padding-top:6px;border-top-width:1.5px;font-size:14px}
+h3{font-size:12.3px}
+.entry{margin-bottom:5px;break-inside:avoid}
+p{margin:1px 0 2px}
+.columns{gap:28px}
+.skills li{margin-bottom:1px}
+a{text-decoration:none}
+}

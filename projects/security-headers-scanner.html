@@ -1,0 +1,97 @@
+<!doctype html>
+<html
+  lang="en"
+  data-title-en="Security Headers Scanner — project details · Daniil Barilotti"
+  data-title-de="Security Headers Scanner — Projektdetails · Daniil Barilotti"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Headers Scanner — project details · Daniil Barilotti</title>
+    <meta name="description" content="Security Headers Scanner: grades the HTTP security headers of a website. Project details." />
+    <meta property="og:title" content="Security Headers Scanner · Daniil Barilotti" />
+    <meta property="og:description" content="Security Headers Scanner: grades the HTTP security headers of a website. Project details." />
+    <meta property="og:image" content="https://daniilbarilotti.github.io/Portfolio/projects/img/scanner.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="../theme.js?v=20261226"></script>
+    <link rel="stylesheet" href="../tokens.css?v=20261226" />
+    <link rel="stylesheet" href="project.css?v=20261226" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../#projects">
+          <span class="en">← All projects</span><span class="de">← Alle Projekte</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language / Sprache">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </div>
+      </div>
+
+      <span class="badge"><span class="en">Personal project, web security</span><span class="de">Eigenes Projekt, Websicherheit</span></span>
+      <h1>Security Headers Scanner</h1>
+      <p class="lead en">Enter a website and see which HTTP security headers it sends, why each one matters and which header closes the gap.</p><p class="lead de">Eine Website eingeben und sehen, welche HTTP-Sicherheitsheader sie sendet, warum sie wichtig sind und welcher Header die Lücke schließt.</p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://security-headers-scanner.vercel.app" target="_blank" rel="noopener">
+          <span class="en">Open the live site ↗</span><span class="de">Live-Demo öffnen ↗</span>
+        </a>
+        <a class="btn" href="https://github.com/DaniilBarilotti/security-headers-scanner" target="_blank" rel="noopener">
+          <span class="en">Source code on GitHub ↗</span><span class="de">Quellcode auf GitHub ↗</span>
+        </a>
+      </div>
+
+      <ul class="tags">
+        <li>React</li>
+        <li>TypeScript</li>
+        <li>Node.js</li>
+        <li>Vercel</li>
+      </ul>
+
+      <figure>
+        <img src="img/scanner.jpg" width="1200" height="750" alt="Scan result for github.com with grade A and a list of checks" />
+        <figcaption><span class="en">Scan of github.com · November 2026</span><span class="de">Prüfung von github.com · November 2026</span></figcaption>
+      </figure>
+
+      <h2><span class="en">What it does</span><span class="de">Funktionsumfang</span></h2>
+      <ul class="list en">
+        <li>Eight checks: HTTPS, Content-Security-Policy, HSTS, X-Content-Type-Options, clickjacking protection, cookies, Referrer-Policy and Permissions-Policy.</li>
+        <li>A weighted score with a grade from A+ to F, and the matching header ready to copy.</li>
+        <li>Light and dark design, result links to share and a view of the raw headers.</li>
+      </ul>
+      <ul class="list de">
+        <li>Acht Prüfungen: HTTPS, Content-Security-Policy, HSTS, X-Content-Type-Options, Clickjacking-Schutz, Cookies, Referrer-Policy und Permissions-Policy.</li>
+        <li>Gewichtete Punktzahl mit Note von A+ bis F und dem passenden Header zum Kopieren.</li>
+        <li>Helles und dunkles Design, teilbare Ergebnis-Links und eine Ansicht der Rohheader.</li>
+      </ul>
+
+      <h2><span class="en">How it works</span><span class="de">Architektur</span></h2>
+      <p class="en">A browser may not read the response headers of another site, so the request runs in a serverless function on Vercel. It sends one GET request, follows up to five redirects and returns only the headers. The grading consists of pure functions without input or output and runs in the browser.</p>
+      <p class="de">Der Browser darf fremde Antwortheader nicht lesen, deshalb läuft der Abruf über eine Serverless-Funktion auf Vercel. Sie sendet eine GET-Anfrage, folgt bis zu fünf Weiterleitungen und gibt nur die Header zurück. Die Bewertung besteht aus reinen Funktionen ohne Ein- und Ausgabe und läuft im Browser.</p>
+
+      <h2><span class="en">Highlights</span><span class="de">Entscheidungen</span></h2>
+      <ul class="list en">
+        <li><strong>SSRF protection:</strong> an endpoint that fetches any URL is a classic SSRF target. Private, loopback and link-local addresses are refused for IPv4 and IPv6.</li>
+        <li><strong>DNS rebinding:</strong> the address check sits in the DNS lookup of the connection itself, so a changed DNS answer cannot get around it. Every redirect is checked again.</li>
+        <li><strong>Tight limits:</strong> only ports 80 and 443 are allowed, and the whole scan ends after 15 seconds.</li>
+        <li><strong>Tests:</strong> 59 automated tests cover the grading and the protection.</li>
+      </ul>
+      <ul class="list de">
+        <li><strong>SSRF-Schutz:</strong> Ein Endpunkt, der beliebige URLs abruft, ist ein klassisches SSRF-Ziel. Private, Loopback- und Link-Local-Adressen werden für IPv4 und IPv6 abgelehnt.</li>
+        <li><strong>DNS-Rebinding:</strong> Die Adressprüfung sitzt im DNS-Lookup der Verbindung selbst, damit eine geänderte DNS-Antwort sie nicht umgeht. Jede Weiterleitung wird erneut geprüft.</li>
+        <li><strong>Enge Grenzen:</strong> Nur die Ports 80 und 443 sind erlaubt, der gesamte Scan ist auf 15 Sekunden begrenzt.</li>
+        <li><strong>Tests:</strong> 59 automatisierte Tests für Bewertungslogik und Schutzmechanismen.</li>
+      </ul>
+
+      <h2><span class="en">What to try</span><span class="de">Demo-Ablauf</span></h2>
+      <p class="en">Enter an address or pick an example, look at the grade and the weight of each check, open a failed check and copy the suggested header.</p>
+      <p class="de">Eine Adresse eingeben oder ein Beispiel wählen, die Note und die Gewichtung der Prüfungen ansehen, eine fehlgeschlagene Prüfung öffnen und den vorgeschlagenen Header kopieren.</p>
+
+      <h2><span class="en">Scope</span><span class="de">Projektgrenzen</span></h2>
+      <p class="en">The scanner looks at one response of one URL. Policies in meta tags and the TLS configuration are not evaluated, and there is no rate limit yet. The weights are my own assessment, not a standard.</p>
+      <p class="de">Geprüft wird eine einzelne Antwort einer URL. Richtlinien in Meta-Tags und die TLS-Konfiguration werden nicht ausgewertet; ein Rate-Limit fehlt. Die Gewichtung ist eine eigene Einschätzung und kein Standard.</p>
+    </main>
+    <script src="project.js?v=20261226"></script>
+  </body>
+</html>

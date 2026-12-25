@@ -8,12 +8,16 @@
 <meta property="og:title" content="Daniil Barilotti — Portfolio" />
 <meta property="og:description" content="Cybersecurity student and software developer in Hannover. Ten projects with demos and source." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="https://daniilbarilotti.github.io/Portfolio/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta property="og:url" content="https://daniilbarilotti.github.io/Portfolio/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5bea'/%3E%3Cpath d='M10 7h6a9 9 0 0 1 0 18h-6zm4 4v10h2a5 5 0 0 0 0-10z' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
-<script src="theme.js?v=20261225"></script>
-<link rel="stylesheet" href="tokens.css?v=20261225" />
-<link rel="stylesheet" href="styles.css?v=20261225" />
+<script src="theme.js?v=20261226"></script>
+<link rel="stylesheet" href="tokens.css?v=20261226" />
+<link rel="stylesheet" href="styles.css?v=20261226" />
 </head>
 <body>
   <a class="skip-link" href="#projects" data-i18n="skip">Skip to projects</a>
@@ -66,7 +70,7 @@
         <p class="hero-note" data-i18n="contacts.lead">Based in Hannover, Germany. Open to junior software and IT roles, internships and IT-support opportunities.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#projects" data-i18n="hero.projects">Explore projects</a>
-          <a class="btn" href="career/cv-de.html" data-i18n="hero.cv">CV (German)</a>
+          <a class="btn" href="career/cv-en.html" data-en-href="career/cv-en.html" data-de-href="career/cv-de.html" data-i18n="docs.cv">CV</a>
           <a class="btn" href="#contacts" data-i18n="nav.contacts">Contact</a>
         </div>
       </div>
@@ -162,6 +166,25 @@
       <p class="quote" id="quote"></p>
     </section>
 
+    <section class="wrap contacts" id="contacts">
+      <div>
+        <h2 data-i18n="contacts.title">Let’s connect</h2>
+        <p class="big" data-i18n="contacts.lead"></p>
+      </div>
+      <div class="contact-list">
+        <div class="mail">
+          <a href="mailto:daniilbarilotti@gmail.com">daniilbarilotti@gmail.com</a>
+          <button class="btn" id="copyMail" type="button" data-i18n="contacts.copy">Copy email</button>
+        </div>
+        <a class="row" href="https://t.me/rilotti" target="_blank" rel="noopener"><b>Telegram</b><span>@rilotti</span></a>
+        <a class="row" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener"><b>GitHub</b><span>DaniilBarilotti</span></a>
+        <a class="row" href="career/Daniil-Barilotti-CV-EN.pdf"><b data-i18n="docs.cv">CV</b><span data-i18n="docs.pdfEn">PDF, English</span></a>
+        <a class="row" href="career/Daniil-Barilotti-CV-DE.pdf"><b data-i18n="docs.cv">CV</b><span data-i18n="docs.pdf">PDF, German</span></a>
+        <a class="row" href="career/Daniil-Barilotti-Portfolio-DE.pdf"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.pdf">PDF, German</span></a>
+        <a class="row" href="career/Daniil-Barilotti-Portfolio.html"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.web">Web version, German</span></a>
+      </div>
+    </section>
+
     <section class="wrap game" id="game">
       <div>
         <h2 data-i18n="game.title">Access code</h2>
@@ -176,24 +199,6 @@
         <button type="button" class="tile" aria-label="4">4</button>
       </div>
     </section>
-
-    <section class="wrap contacts" id="contacts">
-      <div>
-        <h2 data-i18n="contacts.title">Let’s connect</h2>
-        <p class="big" data-i18n="contacts.lead"></p>
-      </div>
-      <div class="contact-list">
-        <div class="mail">
-          <a href="mailto:daniilbarilotti@gmail.com">daniilbarilotti@gmail.com</a>
-          <button class="btn" id="copyMail" type="button" data-i18n="contacts.copy">Copy email</button>
-        </div>
-        <a class="row" href="https://t.me/rilotti" target="_blank" rel="noopener"><b>Telegram</b><span>@rilotti</span></a>
-        <a class="row" href="https://github.com/DaniilBarilotti" target="_blank" rel="noopener"><b>GitHub</b><span>DaniilBarilotti</span></a>
-        <a class="row" href="career/Daniil-Barilotti-CV-DE.pdf"><b data-i18n="docs.cv">CV</b><span data-i18n="docs.pdf">PDF, German</span></a>
-        <a class="row" href="career/Daniil-Barilotti-Portfolio-DE.pdf"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.pdf">PDF, German</span></a>
-        <a class="row" href="career/Daniil-Barilotti-Portfolio.html"><b data-i18n="docs.portfolio">Project portfolio</b><span data-i18n="docs.web">Web version, German</span></a>
-      </div>
-    </section>
   </main>
 
   <footer class="wrap">
@@ -201,6 +206,6 @@
     <span data-i18n="footer.tag">Cybersecurity, software &amp; IT</span>
   </footer>
 
-  <script src="main.js?v=20261225"></script>
+  <script src="main.js?v=20261226"></script>
 </body>
 </html>

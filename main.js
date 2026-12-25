@@ -64,7 +64,6 @@
       "theme.dark": "Dark",
       "theme.light": "Light",
       "hero.projects": "Explore projects",
-      "hero.cv": "CV (German)",
       "proj.intro": "Source code, scope and demos in one place.",
       "proj.filter": "Filter projects",
       "proj.shown": "projects shown",
@@ -95,6 +94,7 @@
       "docs.cv": "CV",
       "docs.portfolio": "Project portfolio",
       "docs.pdf": "PDF, German",
+      "docs.pdfEn": "PDF, English",
       "docs.web": "Web version, German"
     },
     "de": {
@@ -158,7 +158,6 @@
       "theme.dark": "Dunkel",
       "theme.light": "Hell",
       "hero.projects": "Projekte ansehen",
-      "hero.cv": "Lebenslauf",
       "proj.intro": "Quellcode, Projektumfang und Demos an einem Ort.",
       "proj.filter": "Projekte filtern",
       "proj.shown": "Projekte angezeigt",
@@ -189,6 +188,7 @@
       "docs.cv": "Lebenslauf",
       "docs.portfolio": "Projektportfolio",
       "docs.pdf": "PDF, Deutsch",
+      "docs.pdfEn": "PDF, Englisch",
       "docs.web": "Webversion, Deutsch"
     }
   };
@@ -212,6 +212,7 @@
       ],
       "live": "https://security-headers-scanner.vercel.app",
       "url": "https://github.com/DaniilBarilotti/security-headers-scanner",
+      "details": "projects/security-headers-scanner.html",
       "labels": {
         "en": "Personal project, web security",
         "de": "Eigenes Projekt, Websicherheit"
@@ -364,6 +365,7 @@
       ],
       "live": "https://promptguard-ui.vercel.app",
       "url": "https://github.com/DaniilBarilotti/promptguard-ui",
+      "details": "projects/promptguard.html",
       "labels": {
         "en": "University internship, frontend contribution",
         "de": "Hochschulpraktikum, Frontend-Beitrag"
@@ -416,8 +418,8 @@
         "de": "Lernprojekt"
       },
       "desc": {
-        "en": "A keyboard-controlled puzzle with tile merging, score tracking and win / loss detection. A learning project demonstrating array transformations and game state.",
-        "de": "Tastaturgesteuertes Puzzle mit Zusammenführen von Kacheln, Punktestand und Gewinn-/Verlusterkennung. Lernprojekt zu Array-Transformationen und Spielzustand."
+        "en": "The 2048 puzzle for keyboard and touch, with animated tiles, undo and a saved game. The rules are a separate module with its own tests. A learning project about array transformations and game state.",
+        "de": "Das Puzzle 2048 für Tastatur und Touch, mit animierten Kacheln, Zug-zurück und gespeichertem Spielstand. Die Regeln sind ein eigenes Modul mit eigenen Tests. Lernprojekt zu Array-Transformationen und Spielzustand."
       }
     },
     {
@@ -468,6 +470,7 @@
       var src = img.dataset[lang + "Src"];
       if (img.getAttribute("src") !== src) img.src = src;
     });
+    document.querySelectorAll("[data-de-href]").forEach(function (a) { a.href = a.dataset[lang + "Href"]; });
     document.querySelectorAll("#langToggle button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });

@@ -10,8 +10,27 @@
     lang = requested === "de" || requested === "en" ? requested : saved === "de" ? "de" : "en";
   } catch (e) {}
 
+  // Same saved setting ("site_mode") as the theme menu of the main page.
+  var modeButton = document.createElement("button");
+  modeButton.type = "button";
+  modeButton.className = "mode-switch";
+  document.querySelector(".lang-switch").before(modeButton);
+  var MODES = { en: { light: "Dark mode", dark: "Light mode" }, de: { light: "Dunkler Modus", dark: "Heller Modus" } };
+
+  function labelMode() {
+    modeButton.textContent = MODES[lang][root.dataset.mode];
+  }
+  modeButton.addEventListener("click", function () {
+    root.dataset.mode = root.dataset.mode === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("site_mode", root.dataset.mode);
+    } catch (e) {}
+    labelMode();
+  });
+
   function apply(next) {
     lang = next;
+    labelMode();
     root.lang = next;
     document.title = root.getAttribute("data-title-" + next) || document.title;
     document.querySelectorAll(".lang-switch button").forEach(function (button) {

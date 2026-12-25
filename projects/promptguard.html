@@ -1,0 +1,91 @@
+<!doctype html>
+<html
+  lang="en"
+  data-title-en="PromptGuard UI — project details · Daniil Barilotti"
+  data-title-de="PromptGuard UI — Projektdetails · Daniil Barilotti"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptGuard UI — project details · Daniil Barilotti</title>
+    <meta name="description" content="PromptGuard UI: frontend for a prompt injection detector, built during an internship. Project details." />
+    <meta property="og:title" content="PromptGuard UI · Daniil Barilotti" />
+    <meta property="og:description" content="PromptGuard UI: frontend for a prompt injection detector, built during an internship. Project details." />
+    <meta property="og:image" content="https://daniilbarilotti.github.io/Portfolio/projects/img/promptguard.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="../theme.js?v=20261226"></script>
+    <link rel="stylesheet" href="../tokens.css?v=20261226" />
+    <link rel="stylesheet" href="project.css?v=20261226" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../#projects">
+          <span class="en">← All projects</span><span class="de">← Alle Projekte</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language / Sprache">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </div>
+      </div>
+
+      <span class="badge"><span class="en">University internship, frontend contribution</span><span class="de">Hochschulpraktikum, Frontend-Beitrag</span></span>
+      <h1>PromptGuard UI</h1>
+      <p class="lead en">The React interface of the team project PromptGuard, which detects prompt injection. Built during my university internship at DevBrother, 29 June–19 July 2026.</p><p class="lead de">Die React-Oberfläche des Teamprojekts PromptGuard zur Erkennung von Prompt-Injection. Entstanden im Hochschulpraktikum bei DevBrother, 29. Juni–19. Juli 2026.</p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://promptguard-ui.vercel.app" target="_blank" rel="noopener">
+          <span class="en">Open the live demo ↗</span><span class="de">Live-Demo öffnen ↗</span>
+        </a>
+        <a class="btn" href="https://github.com/DaniilBarilotti/promptguard-ui" target="_blank" rel="noopener">
+          <span class="en">Source code on GitHub ↗</span><span class="de">Quellcode auf GitHub ↗</span>
+        </a>
+      </div>
+
+      <ul class="tags">
+        <li>React</li>
+        <li>Vite</li>
+        <li>axios</li>
+        <li>react-markdown</li>
+      </ul>
+
+      <figure>
+        <img src="img/promptguard.jpg" width="1200" height="750" alt="Security panel with example attacks: direct injection, system prompt leak, role-play and others" />
+        <figcaption><span class="en">Red-team examples in the security panel · October 2026</span><span class="de">Red-Team-Beispiele im Sicherheitsbereich · Oktober 2026</span></figcaption>
+      </figure>
+
+      <h2><span class="en">What it does</span><span class="de">Funktionsumfang</span></h2>
+      <ul class="list en">
+        <li>A chat that renders answers as Markdown.</li>
+        <li>Separate states for clean, suspicious and blocked requests.</li>
+        <li>Highlighted text fragments and details of the detected attack.</li>
+        <li>Incident overview, example prompts, language and theme switch.</li>
+      </ul>
+      <ul class="list de">
+        <li>Markdown-Darstellung für Chat-Antworten.</li>
+        <li>Zustände für saubere, verdächtige und blockierte Anfragen.</li>
+        <li>Markierte Textfragmente und Angriffsmetadaten.</li>
+        <li>Vorfallübersicht, Beispielprompts, Sprach- und Themewechsel.</li>
+      </ul>
+
+      <h2><span class="en">How it works</span><span class="de">Architektur</span></h2>
+      <p class="en">The API client turns proxy answers into interface states, and a chat hook manages messages and requests. Chat, security overview and red-team area are separate components. The Node proxy and the Python detector are in the team repository.</p>
+      <p class="de">Der API-Client übersetzt Proxy-Antworten in UI-Zustände, ein Chat-Hook verwaltet Nachrichten und Anfragen. Separate Komponenten bilden Chat, Sicherheitsübersicht und Red-Team-Bereich. Der Node-Proxy und der Python-Detektor liegen im Team-Repository.</p>
+
+      <h2><span class="en">Highlights</span><span class="de">Entscheidungen</span></h2>
+      <ul class="list en">
+        <li><strong>One place for backend details:</strong> answers are normalized centrally, so the display components do not know the API format.</li>
+        <li><strong>A block is a result, not an error:</strong> HTTP 403 appears as a guardrail result, while rate limits are handled separately as errors.</li>
+      </ul>
+      <ul class="list de">
+        <li><strong>Backend-Details an einer Stelle:</strong> Eine zentrale Normalisierung hält das API-Format aus den Darstellungs-Komponenten heraus.</li>
+        <li><strong>Blockiert heißt nicht Fehler:</strong> HTTP 403 wird als fachliches Guardrail-Ergebnis angezeigt; Rate-Limits werden separat als Fehler behandelt.</li>
+      </ul>
+
+      <h2><span class="en">Scope</span><span class="de">Projektgrenzen</span></h2>
+      <p class="en">My own work in this repository is the frontend; the proxy and the detector come from the team. The public demo runs in mock mode: it cycles through predefined results whatever you type, so it is not a detector.</p>
+      <p class="de">Die eigene Arbeit in diesem Repository ist das Frontend; Proxy und Detektor stammen vom Team. Die öffentliche Demo läuft im Mock-Modus: Sie wechselt vordefinierte Ergebnisse unabhängig vom eingegebenen Text und ist kein Detektor.</p>
+    </main>
+    <script src="project.js?v=20261226"></script>
+  </body>
+</html>
