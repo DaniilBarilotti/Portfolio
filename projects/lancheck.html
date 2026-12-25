@@ -1,0 +1,99 @@
+<!doctype html>
+<html
+  lang="en"
+  data-title-en="lancheck — project details · Daniil Barilotti"
+  data-title-de="lancheck — Projektdetails · Daniil Barilotti"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lancheck — project details · Daniil Barilotti</title>
+    <meta name="description" content="lancheck: checks a home or office network and explains the result in plain words. Project details." />
+    <meta property="og:title" content="lancheck · Daniil Barilotti" />
+    <meta property="og:description" content="Checks a home or office network and explains the result in plain words." />
+    <meta property="og:image" content="https://daniilbarilotti.github.io/Portfolio/projects/img/lancheck.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="../theme.js?v=20261227"></script>
+    <link rel="stylesheet" href="../tokens.css?v=20261227" />
+    <link rel="stylesheet" href="project.css?v=20261227" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../#projects">
+          <span class="en">← All projects</span><span class="de">← Alle Projekte</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language / Sprache">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="de">DE</button>
+        </div>
+      </div>
+
+      <span class="badge"><span class="en">Personal project, network security</span><span class="de">Eigenes Projekt, Netzwerksicherheit</span></span>
+      <h1>lancheck</h1>
+      <p class="lead en">Checks a home or small office network and explains the result to someone who does not know what a port is: which devices are there, what they expose and what the router lets in from the internet.</p><p class="lead de">Prüft ein Heim- oder kleines Büronetz und erklärt das Ergebnis auch Menschen, die nicht wissen, was ein Port ist: welche Geräte da sind, was sie anbieten und was der Router aus dem Internet hereinlässt.</p>
+
+      <div class="actions">
+        <span class="en"><a class="btn primary" href="samples/lancheck-report-en.html" target="_blank" rel="noopener">Open a sample report ↗</a></span>
+        <span class="de"><a class="btn primary" href="samples/lancheck-report-de.html" target="_blank" rel="noopener">Beispielbericht öffnen ↗</a></span>
+        <a class="btn" href="https://github.com/DaniilBarilotti/lancheck" target="_blank" rel="noopener">
+          <span class="en">Source code on GitHub ↗</span><span class="de">Quellcode auf GitHub ↗</span>
+        </a>
+      </div>
+
+      <ul class="tags">
+        <li>Python</li>
+        <li>Standard library only</li>
+        <li>UPnP</li>
+        <li>pytest</li>
+        <li>GitHub Actions</li>
+      </ul>
+
+      <figure>
+        <img src="img/lancheck.jpg" width="1200" height="750" alt="Report with four findings to act on, among them a forwarded Remote Desktop port and open Telnet" />
+        <figcaption><span class="en">Report for a made-up network</span><span class="de">Bericht für ein erfundenes Netzwerk</span></figcaption>
+      </figure>
+
+      <h2><span class="en">What it does</span><span class="de">Funktionsumfang</span></h2>
+      <ul class="list en">
+        <li>Lists every device with name, manufacturer and address, so a stranger stands out.</li>
+        <li>Checks 21 ports that matter at home: file sharing, remote access, cameras, printers, databases, smart home.</li>
+        <li>Reads the list of forwarded ports from the router over UPnP.</li>
+        <li>Explains each finding in three plain sentences: what it is, why it matters, what to do.</li>
+        <li>Reports in English or German, in the terminal, as HTML or as JSON.</li>
+      </ul>
+      <ul class="list de">
+        <li>Listet jedes Gerät mit Name, Hersteller und Adresse, damit ein fremdes auffällt.</li>
+        <li>Prüft 21 Ports, die zu Hause wichtig sind: Dateifreigabe, Fernzugriff, Kameras, Drucker, Datenbanken, Smart Home.</li>
+        <li>Liest die Liste der Portfreigaben per UPnP aus dem Router.</li>
+        <li>Erklärt jeden Fund in drei einfachen Sätzen: was es ist, warum es wichtig ist, was zu tun ist.</li>
+        <li>Berichte auf Deutsch oder Englisch, im Terminal, als HTML oder als JSON.</li>
+      </ul>
+
+      <h2><span class="en">How it works</span><span class="de">Architektur</span></h2>
+      <p class="en">Every address gets one ping, then the ARP table of the system is read: many devices ignore pings, but on a local network they have to answer ARP. Each device found gets a normal TCP connection per port, and where a service introduces itself, that is recorded. The tool needs no administrator rights and no packages besides Python 3.10.</p>
+      <p class="de">Jede Adresse bekommt einen Ping, danach wird die ARP-Tabelle des Systems gelesen: Viele Geräte ignorieren Pings, auf ARP müssen sie im lokalen Netz antworten. Pro Port folgt eine normale TCP-Verbindung; stellt sich ein Dienst vor, wird das festgehalten. Das Tool braucht keine Administratorrechte und außer Python 3.10 keine Pakete.</p>
+
+      <h2><span class="en">Highlights</span><span class="de">Entscheidungen</span></h2>
+      <ul class="list en">
+        <li><strong>Windows in German:</strong> the network is read from the numbers in <code>route print</code>, because labels such as “Subnetzmaske” change with the system language.</li>
+        <li><strong>The router’s answer is not trusted:</strong> any device can fake a UPnP reply, so the tool only follows addresses inside private networks.</li>
+        <li><strong>Device names can lie:</strong> names, page titles and descriptions are escaped in the HTML report and stripped of control characters in the terminal.</li>
+        <li><strong>A forwarded port is judged by where it leads:</strong> port 40000 is not harmless if it ends at Telnet on a camera.</li>
+        <li><strong>Tests:</strong> 49 tests with small local servers that play a web interface, an SSH service and a router. CI runs them on Windows, Linux and macOS.</li>
+      </ul>
+      <ul class="list de">
+        <li><strong>Windows auf Deutsch:</strong> Das Netz wird aus den Zahlen von <code>route print</code> gelesen, weil Bezeichnungen wie „Subnetzmaske“ mit der Systemsprache wechseln.</li>
+        <li><strong>Der Antwort des Routers wird nicht vertraut:</strong> Jedes Gerät kann eine UPnP-Antwort fälschen, deshalb folgt das Tool nur Adressen in privaten Netzen.</li>
+        <li><strong>Gerätenamen können lügen:</strong> Namen, Seitentitel und Beschreibungen werden im HTML-Bericht maskiert und im Terminal von Steuerzeichen befreit.</li>
+        <li><strong>Eine Portfreigabe zählt nach ihrem Ziel:</strong> Port 40000 ist nicht harmlos, wenn er bei Telnet auf einer Kamera endet.</li>
+        <li><strong>Tests:</strong> 49 Tests mit kleinen lokalen Servern, die eine Weboberfläche, einen SSH-Dienst und einen Router spielen. Die CI führt sie unter Windows, Linux und macOS aus.</li>
+      </ul>
+
+      <h2><span class="en">Scope</span><span class="de">Projektgrenzen</span></h2>
+      <p class="en">Only for networks you are responsible for: the tool refuses public address ranges and asks before it starts. It covers IPv4, guesses no passwords and does not look for known vulnerabilities. It was tested with simulated devices and a simulated router.</p>
+      <p class="de">Nur für Netze, für die man verantwortlich ist: Das Tool lehnt öffentliche Adressbereiche ab und fragt vor dem Start nach. Es prüft IPv4, errät keine Passwörter und sucht nicht nach bekannten Schwachstellen. Getestet wurde es mit simulierten Geräten und einem simulierten Router.</p>
+    </main>
+    <script src="project.js?v=20261227"></script>
+  </body>
+</html>

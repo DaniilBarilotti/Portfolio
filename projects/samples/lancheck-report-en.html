@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network check</title><style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#18222f;--muted:#5a6878;--line:#dbe1e8;
+--high:#b42318;--medium:#93590a;--low:#0a6470;--info:#5a6878}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a212a;--ink:#e8edf2;--muted:#97a3b2;--line:#2b3541;
+--high:#ff8e84;--medium:#f2b552;--low:#62cdd8;--info:#97a3b2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:18px;margin:38px 0 12px}
+.sub{color:var(--muted);margin:0}
+.verdict{margin:18px 0 0;font-size:18px}
+.finding{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px}
+.finding{padding:16px 20px;margin:0 0 10px}
+.finding h3{font-size:17px;margin:2px 0 4px}
+.finding p{margin:6px 0 0}
+.sev{color:var(--c);font-size:13px;font-weight:700}
+.where{color:var(--muted);font-size:14px}
+.fix{border-top:1px solid var(--line);padding-top:8px;margin-top:10px!important}
+.fix b{font-weight:600}
+.high{--c:var(--high)}.medium{--c:var(--medium)}.low{--c:var(--low)}.info{--c:var(--info)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td small{color:var(--muted);display:block}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.note{color:var(--muted);margin:10px 0 0}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style></head><body><main>
+<h1>Network check</h1>
+<p class="sub">Network 192.168.178.0/24 · 7 devices found</p>
+<p class="verdict">4 to act on now, 2 to fix, 2 worth knowing</p>
+<h2>Findings</h2>
+<section class="finding high"><span class="sev">Act now</span><h3>Port 3389 is open to the internet</h3><div class="where">DESKTOP-ANNA, this computer (192.168.178.20) · Remote Desktop</div><p>The router passes connections from the internet on port 3389 (TCP) to this device, port 3389.</p><p class="fix"><b>What to do:</b> If you did not set this up yourself, remove the forwarding in the router settings.</p></section>
+<section class="finding high"><span class="sev">Act now</span><h3>Files can be read without a password (FTP)</h3><div class="where">nas (192.168.178.31)</div><p>The device lets anyone on the network log in to its file server as a guest.</p><p class="fix"><b>What to do:</b> Turn off anonymous or guest access in the device&#x27;s file sharing settings.</p></section>
+<section class="finding high"><span class="sev">Act now</span><h3>Telnet is switched on (port 23)</h3><div class="where">Amcrest (192.168.178.40)</div><p>Telnet sends the password and everything typed as readable text. Anyone on the network can listen in.</p><p class="fix"><b>What to do:</b> Switch Telnet off in the device settings. If the device offers nothing else, keep it away from guests&#x27; Wi-Fi.</p></section>
+<section class="finding high"><span class="sev">Act now</span><h3>Android debugging is open to the network</h3><div class="where">android-tv-box (192.168.178.52)</div><p>Anyone on the network can install apps on this device or take full control of it, without a password. Cheap TV boxes often ship like this.</p><p class="fix"><b>What to do:</b> On the device: Settings, Developer options, switch off USB/network debugging.</p></section>
+<section class="finding medium"><span class="sev">Should be fixed</span><h3>The router lets any device open ports to the internet (UPnP)</h3><p>Any program on any device here can ask the router to make that device reachable from outside, and the router does it without asking. Game consoles use this, and so does malware.</p><p class="fix"><b>What to do:</b> Switch UPnP off in the router settings unless a console or a program you use stops working without it.</p></section>
+<section class="finding medium"><span class="sev">Should be fixed</span><h3>Port 51413 is open to the internet</h3><div class="where">nas (192.168.178.31) · Transmission</div><p>The router passes connections from the internet on port 51413 (UDP) to this device, port 51413.</p><p class="fix"><b>What to do:</b> If you did not set this up yourself, remove the forwarding in the router settings.</p></section>
+<section class="finding low"><span class="sev">Worth knowing</span><h3>Windows Remote Desktop is switched on</h3><div class="where">DESKTOP-ANNA, this computer (192.168.178.20)</div><p>Fine inside the home network, a favourite target if it is ever reachable from the internet.</p><p class="fix"><b>What to do:</b> Switch it off if nobody connects to this PC remotely.</p></section>
+<section class="finding low"><span class="sev">Worth knowing</span><h3>Camera video stream is reachable</h3><div class="where">Amcrest (192.168.178.40)</div><p>The live picture can be opened by any program on the network that knows or guesses the password.</p><p class="fix"><b>What to do:</b> Check that the camera has its own password and not the one from the factory.</p></section>
+<section class="finding info"><span class="sev">For information</span><h3>File sharing is switched on</h3><div class="where">DESKTOP-ANNA, this computer (192.168.178.20)</div><p>Normal for PCs and network drives.</p><p class="fix"><b>What to do:</b> Worth a look that no folder is shared with everyone without a password.</p></section>
+<section class="finding info"><span class="sev">For information</span><h3>File sharing is switched on</h3><div class="where">nas (192.168.178.31)</div><p>Normal for PCs and network drives.</p><p class="fix"><b>What to do:</b> Worth a look that no folder is shared with everyone without a password.</p></section>
+<h2>Devices found</h2>
+<div class="scroll"><table><thead><tr><th>Device</th><th>Address</th><th>Manufacturer</th><th>Answers on</th></tr></thead><tbody><tr><td>fritz.box<small>router</small></td><td><code>192.168.178.1</code></td><td>AVM<small><code>3c:a6:2f:10:22:01</code></small></td><td>80 HTTP <small>FRITZ!Box</small><br>443 HTTPS <small>FRITZ!Box</small></td></tr><tr><td>DESKTOP-ANNA<small>this computer</small></td><td><code>192.168.178.20</code></td><td>Micro-Star<small><code>d8:bb:c1:4e:90:12</code></small></td><td>139 NetBIOS<br>445 SMB<br>3389 RDP</td></tr><tr><td>–</td><td><code>192.168.178.23</code></td><td>private address (phone or laptop)<small><code>a6:3e:19:c0:55:7d</code></small></td><td>–</td></tr><tr><td>nas</td><td><code>192.168.178.31</code></td><td>Synology<small><code>00:11:32:9a:4c:e0</code></small></td><td>21 FTP <small>220 NAS FTP server ready.</small><br>443 HTTPS <small>Synology DiskStation</small><br>445 SMB</td></tr><tr><td>–</td><td><code>192.168.178.40</code></td><td>Amcrest<small><code>9c:8e:cd:31:07:b4</code></small></td><td>23 Telnet<br>80 HTTP <small>WEB SERVICE</small><br>554 RTSP</td></tr><tr><td>android-tv-box</td><td><code>192.168.178.52</code></td><td>unknown<small><code>7c:27:bc:5d:e2:19</code></small></td><td>5555 ADB</td></tr><tr><td>HP-OfficeJet</td><td><code>192.168.178.60</code></td><td>HP<small><code>f4:39:09:aa:01:6e</code></small></td><td>80 HTTP <small>HP OfficeJet Pro 9010</small><br>631 IPP<br>9100 Printer</td></tr></tbody></table></div>
+<p class="note">Do you recognise every device in this list? One you can&#x27;t place is the first thing to check.</p>
+<h2>Router</h2>
+<p class="sub">FRITZ!Box 7530 · Address on the internet: <code>84.136.20.117</code></p>
+<footer>Made with lancheck. The scan shows the network as it was at that moment, from this computer.</footer></main></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netzwerk-Check</title><style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#18222f;--muted:#5a6878;--line:#dbe1e8;
+--high:#b42318;--medium:#93590a;--low:#0a6470;--info:#5a6878}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a212a;--ink:#e8edf2;--muted:#97a3b2;--line:#2b3541;
+--high:#ff8e84;--medium:#f2b552;--low:#62cdd8;--info:#97a3b2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:18px;margin:38px 0 12px}
+.sub{color:var(--muted);margin:0}
+.verdict{margin:18px 0 0;font-size:18px}
+.finding{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px}
+.finding{padding:16px 20px;margin:0 0 10px}
+.finding h3{font-size:17px;margin:2px 0 4px}
+.finding p{margin:6px 0 0}
+.sev{color:var(--c);font-size:13px;font-weight:700}
+.where{color:var(--muted);font-size:14px}
+.fix{border-top:1px solid var(--line);padding-top:8px;margin-top:10px!important}
+.fix b{font-weight:600}
+.high{--c:var(--high)}.medium{--c:var(--medium)}.low{--c:var(--low)}.info{--c:var(--info)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td small{color:var(--muted);display:block}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.note{color:var(--muted);margin:10px 0 0}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style></head><body><main>
+<h1>Netzwerk-Check</h1>
+<p class="sub">Netzwerk 192.168.178.0/24 · 7 gefundene geräte</p>
+<p class="verdict">4 sofort, 2 zu beheben, 2 gut zu wissen</p>
+<h2>Ergebnisse</h2>
+<section class="finding high"><span class="sev">Sofort handeln</span><h3>Port 3389 ist aus dem Internet erreichbar</h3><div class="where">DESKTOP-ANNA, dieser Computer (192.168.178.20) · Remote Desktop</div><p>Der Router leitet Verbindungen aus dem Internet auf Port 3389 (TCP) an dieses Gerät weiter, Port 3389.</p><p class="fix"><b>Was zu tun ist:</b> Wenn Sie das nicht selbst eingerichtet haben, die Portfreigabe in den Router-Einstellungen entfernen.</p></section>
+<section class="finding high"><span class="sev">Sofort handeln</span><h3>Dateien sind ohne Passwort lesbar (FTP)</h3><div class="where">nas (192.168.178.31)</div><p>Das Gerät lässt jeden im Netzwerk als Gast auf seinen Dateiserver.</p><p class="fix"><b>Was zu tun ist:</b> Den anonymen Zugang bzw. Gastzugang in den Freigabe-Einstellungen des Geräts ausschalten.</p></section>
+<section class="finding high"><span class="sev">Sofort handeln</span><h3>Telnet ist eingeschaltet (Port 23)</h3><div class="where">Amcrest (192.168.178.40)</div><p>Telnet überträgt das Passwort und alle Eingaben als lesbaren Text. Jeder im Netzwerk kann mitlesen.</p><p class="fix"><b>Was zu tun ist:</b> Telnet in den Geräteeinstellungen ausschalten. Falls das Gerät nichts anderes bietet, nicht ins Gäste-WLAN lassen.</p></section>
+<section class="finding high"><span class="sev">Sofort handeln</span><h3>Android-Debugging ist im Netzwerk offen</h3><div class="where">android-tv-box (192.168.178.52)</div><p>Jeder im Netzwerk kann ohne Passwort Apps auf diesem Gerät installieren oder es komplett übernehmen. Günstige TV-Boxen werden oft so ausgeliefert.</p><p class="fix"><b>Was zu tun ist:</b> Am Gerät: Einstellungen, Entwickleroptionen, USB-/Netzwerk-Debugging ausschalten.</p></section>
+<section class="finding medium"><span class="sev">Sollte behoben werden</span><h3>Der Router lässt jedes Gerät Ports ins Internet öffnen (UPnP)</h3><p>Jedes Programm auf jedem Gerät hier kann den Router bitten, das Gerät von außen erreichbar zu machen, und der Router tut es ohne Nachfrage. Spielkonsolen nutzen das, Schadsoftware auch.</p><p class="fix"><b>Was zu tun ist:</b> UPnP in den Router-Einstellungen ausschalten, sofern keine Konsole und kein Programm darauf angewiesen ist.</p></section>
+<section class="finding medium"><span class="sev">Sollte behoben werden</span><h3>Port 51413 ist aus dem Internet erreichbar</h3><div class="where">nas (192.168.178.31) · Transmission</div><p>Der Router leitet Verbindungen aus dem Internet auf Port 51413 (UDP) an dieses Gerät weiter, Port 51413.</p><p class="fix"><b>Was zu tun ist:</b> Wenn Sie das nicht selbst eingerichtet haben, die Portfreigabe in den Router-Einstellungen entfernen.</p></section>
+<section class="finding low"><span class="sev">Gut zu wissen</span><h3>Windows-Remotedesktop ist eingeschaltet</h3><div class="where">DESKTOP-ANNA, dieser Computer (192.168.178.20)</div><p>Im Heimnetz in Ordnung, aber ein beliebtes Angriffsziel, sobald er aus dem Internet erreichbar ist.</p><p class="fix"><b>Was zu tun ist:</b> Ausschalten, wenn sich niemand aus der Ferne mit diesem PC verbindet.</p></section>
+<section class="finding low"><span class="sev">Gut zu wissen</span><h3>Der Videostream einer Kamera ist erreichbar</h3><div class="where">Amcrest (192.168.178.40)</div><p>Das Livebild lässt sich von jedem Programm im Netzwerk öffnen, das das Passwort kennt oder errät.</p><p class="fix"><b>Was zu tun ist:</b> Prüfen, ob die Kamera ein eigenes Passwort hat und nicht das Werkspasswort.</p></section>
+<section class="finding info"><span class="sev">Zur Information</span><h3>Dateifreigabe ist eingeschaltet</h3><div class="where">DESKTOP-ANNA, dieser Computer (192.168.178.20)</div><p>Bei PCs und Netzwerkfestplatten normal.</p><p class="fix"><b>Was zu tun ist:</b> Kurz prüfen, dass kein Ordner ohne Passwort für alle freigegeben ist.</p></section>
+<section class="finding info"><span class="sev">Zur Information</span><h3>Dateifreigabe ist eingeschaltet</h3><div class="where">nas (192.168.178.31)</div><p>Bei PCs und Netzwerkfestplatten normal.</p><p class="fix"><b>Was zu tun ist:</b> Kurz prüfen, dass kein Ordner ohne Passwort für alle freigegeben ist.</p></section>
+<h2>Gefundene Geräte</h2>
+<div class="scroll"><table><thead><tr><th>Gerät</th><th>Adresse</th><th>Hersteller</th><th>Antwortet auf</th></tr></thead><tbody><tr><td>fritz.box<small>Router</small></td><td><code>192.168.178.1</code></td><td>AVM<small><code>3c:a6:2f:10:22:01</code></small></td><td>80 HTTP <small>FRITZ!Box</small><br>443 HTTPS <small>FRITZ!Box</small></td></tr><tr><td>DESKTOP-ANNA<small>dieser Computer</small></td><td><code>192.168.178.20</code></td><td>Micro-Star<small><code>d8:bb:c1:4e:90:12</code></small></td><td>139 NetBIOS<br>445 SMB<br>3389 RDP</td></tr><tr><td>–</td><td><code>192.168.178.23</code></td><td>private Adresse (Handy oder Laptop)<small><code>a6:3e:19:c0:55:7d</code></small></td><td>–</td></tr><tr><td>nas</td><td><code>192.168.178.31</code></td><td>Synology<small><code>00:11:32:9a:4c:e0</code></small></td><td>21 FTP <small>220 NAS FTP server ready.</small><br>443 HTTPS <small>Synology DiskStation</small><br>445 SMB</td></tr><tr><td>–</td><td><code>192.168.178.40</code></td><td>Amcrest<small><code>9c:8e:cd:31:07:b4</code></small></td><td>23 Telnet<br>80 HTTP <small>WEB SERVICE</small><br>554 RTSP</td></tr><tr><td>android-tv-box</td><td><code>192.168.178.52</code></td><td>unbekannt<small><code>7c:27:bc:5d:e2:19</code></small></td><td>5555 ADB</td></tr><tr><td>HP-OfficeJet</td><td><code>192.168.178.60</code></td><td>HP<small><code>f4:39:09:aa:01:6e</code></small></td><td>80 HTTP <small>HP OfficeJet Pro 9010</small><br>631 IPP<br>9100 Printer</td></tr></tbody></table></div>
+<p class="note">Erkennen Sie jedes Gerät in dieser Liste? Eines, das Sie nicht zuordnen können, sollten Sie zuerst prüfen.</p>
+<h2>Router</h2>
+<p class="sub">FRITZ!Box 7530 · Adresse im Internet: <code>84.136.20.117</code></p>
+<footer>Erstellt mit lancheck. Der Scan zeigt das Netzwerk zu diesem Zeitpunkt, von diesem Computer aus.</footer></main></body></html>

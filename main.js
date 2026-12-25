@@ -223,6 +223,30 @@
       }
     },
     {
+      "id": "lancheck",
+      "name": "lancheck",
+      "color": "#d9534f",
+      "image": "lancheck.jpg",
+      "groups": [
+        "security"
+      ],
+      "tags": [
+        "Python",
+        "Networking",
+        "Security"
+      ],
+      "url": "https://github.com/DaniilBarilotti/lancheck",
+      "details": "projects/lancheck.html",
+      "labels": {
+        "en": "Personal project, network security",
+        "de": "Eigenes Projekt, Netzwerksicherheit"
+      },
+      "desc": {
+        "en": "Checks a home or small office network and explains the result in plain words: which devices are there, what they expose and which ports the router forwards. Python standard library only, reports in English and German, 49 tests.",
+        "de": "Prüft ein Heim- oder kleines Büronetz und erklärt das Ergebnis in einfachen Worten: welche Geräte da sind, was sie anbieten und welche Ports der Router weiterleitet. Nur Python-Standardbibliothek, Berichte auf Deutsch und Englisch, 49 Tests."
+      }
+    },
+    {
       "id": "dacha",
       "name": "Cozy Dacha",
       "color": "#f0a53a",
@@ -371,8 +395,8 @@
         "de": "Hochschulpraktikum, Frontend-Beitrag"
       },
       "desc": {
-        "en": "Frontend contribution to PromptGuard during university internship at DevBrother, 29 June–19 July 2026: chat, guardrail statuses, incident UI and API integration. Standalone demo uses predefined mock responses.",
-        "de": "Frontend-Beitrag zu PromptGuard im Hochschulpraktikum bei DevBrother, 29. Juni–19. Juli 2026: Chat, Guardrail-Status, Vorfallübersicht und API-Anbindung. Die Demo verwendet vordefinierte Mock-Antworten."
+        "en": "Frontend contribution to PromptGuard during university internship at DevBrother, 29 June–19 July 2026: chat, guardrail statuses, incident UI and API integration. The standalone demo shows simulated results.",
+        "de": "Frontend-Beitrag zu PromptGuard im Hochschulpraktikum bei DevBrother, 29. Juni–19. Juli 2026: Chat, Guardrail-Status, Vorfallübersicht und API-Anbindung. Die Demo zeigt simulierte Ergebnisse."
       }
     },
     {
